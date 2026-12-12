@@ -10,8 +10,8 @@ type FloatProps = Launch & { index: number; x: MotionValue<number>; y: MotionVal
 function FloatingModel({ index, open, x, y }: FloatProps) {
   const Model = structures[index]
   const direction = index % 2 ? 1 : -1
-  const dx = useTransform(x, [-1, 1], [-6 * direction, 6 * direction])
-  const dy = useTransform(y, [-1, 1], [-3 * index, 3 * index])
+  const dx = useTransform(x, [-1, 1], [-4 * direction, 4 * direction])
+  const dy = useTransform(y, [-1, 1], [-2 * index, 2 * index])
   const label = experiments[index].name
   return (
     <motion.div className={'floating model-' + index} style={{ x: dx, y: dy }}>
@@ -83,8 +83,10 @@ export const Blueprint = memo(function Blueprint({ open, paused }: Launch & { pa
       y.stop()
       return
     }
+    const desktop = window.matchMedia('(min-width: 901px) and (any-hover: hover)')
     const point = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return
+      if (!desktop.matches || e.pointerType === 'touch' || e.buttons) return
+      if (e.target instanceof Element && e.target.closest('dialog, .model-button')) return
       x.set((e.clientX * 2) / innerWidth - 1)
       y.set((e.clientY * 2) / innerHeight - 1)
     }
@@ -92,25 +94,32 @@ export const Blueprint = memo(function Blueprint({ open, paused }: Launch & { pa
       x.set(0)
       y.set(0)
     }
+    desktop.addEventListener('change', reset)
+    if (!desktop.matches) reset()
     window.addEventListener('pointermove', point, { passive: true })
     document.documentElement.addEventListener('pointerleave', reset)
     return () => {
+      desktop.removeEventListener('change', reset)
       window.removeEventListener('pointermove', point)
       document.documentElement.removeEventListener('pointerleave', reset)
     }
   }, [paused, x, y])
   return (
-    <div className="blueprint">
-      <Contours />
-      <Contours />
-      {[1, 2, 3, 4].map((i) => (
-        <FloatingModel key={i} index={i} x={x} y={y} open={open} />
-      ))}
+    <div className="blueprint" role="group" aria-label="Interactive engineering models">
+      <div className="survey-lines" aria-hidden="true">
+        <Contours />
+        <Contours />
+      </div>
+      <FloatingModel index={1} x={x} y={y} open={open} />
+      <Skyline open={open} />
+      <FloatingModel index={2} x={x} y={y} open={open} />
+      <FloatingModel index={3} x={x} y={y} open={open} />
+      <FloatingModel index={4} x={x} y={y} open={open} />
     </div>
   )
 })
 
-export function Skyline({ open }: Launch) {
+function Skyline({ open }: Launch) {
   const Bridge = structures[0]
   return (
     <button
@@ -208,12 +217,18 @@ function Experiment({ index }: { index: number }) {
 export function ModelLab({ index, open }: Launch & { index: number }) {
   return (
     <div className="model-lab">
-      <div className="model-picker">
-        {experiments.map(({ name }, i) => (
-          <button key={name} aria-pressed={i === index} onClick={() => open(i)}>
-            {name}
-          </button>
-        ))}
+      <div className="model-picker" role="group" aria-label="Choose a model">
+        {experiments.map(({ name, initial }, i) => {
+          const Drawing = structures[i]
+          return (
+            <button key={name} aria-pressed={i === index} onClick={() => open(i)}>
+              <span className="model-thumbnail">
+                <Drawing value={initial} />
+              </span>
+              {name}
+            </button>
+          )
+        })}
       </div>
       <Experiment index={index} key={index} />
     </div>

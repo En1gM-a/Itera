@@ -29,7 +29,7 @@ For example, press AC, the fraction key, x, +, 1, →, 4, =, 3 and Solve. Newton
 
 ## Engineering models
 
-Select the bridge or a floating structure. On narrow screens, the four smaller drawings sit above the footer. Drag a model or use its slider to explore bridge reactions, crane moments, building height, steel mass or pipe flow. The illustrations and calculations are simplified classroom examples.
+On phones and tablets, tap the crane, bridge or tower in the skyline, or select **Models** to see all five experiments. On larger screens, select the bridge or any floating structure beside the workspace. Drag a model or use its slider to explore bridge reactions, crane moments, building height, steel mass or pipe flow. The illustrations and calculations are simplified classroom examples.
 
 Use the wind icon to pause decorative motion. The setting is saved locally. A system preference for reduced motion also disables these effects.
 

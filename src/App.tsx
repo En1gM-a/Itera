@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'motion/react'
-import { Blueprint, ModelLab, Skyline } from './Blueprint.tsx'
+import { Blueprint, ModelLab } from './Blueprint.tsx'
 import { example, roots, systems, solve, fmt, type Problem } from './solver.ts'
 import { cases, caseStudy, presets } from './content.ts'
 import { Icon, Tool, Brand, Modal, Formula, type IconName } from './ui.tsx'
@@ -203,7 +203,7 @@ export default function App() {
         </div>
         <main className="wrap" tabIndex={-1}>
           <div className="pagetitle">
-            <div>
+            <div className="title-copy">
               {page === 0 && study && (
                 <button
                   className="link case-link"
@@ -219,7 +219,10 @@ export default function App() {
               )}
               <h1 key={title}>{title}</h1>
             </div>
-            <Skyline open={explore} />
+            <button className="browse-models" aria-haspopup="dialog" onClick={() => explore(model)}>
+              <Icon name="layers" size={17} /> Models
+            </button>
+            <Blueprint open={explore} paused={paused || !!modal || full} />
             {page === 0 && mode}
           </div>
           {page === 0 ? (
@@ -337,7 +340,6 @@ export default function App() {
             <Practice run={run} progress={practice} update={setPractice} />
           )}
         </main>
-        <Blueprint open={explore} paused={paused || !!modal || full} />
         <footer className="wrap">
           <div className="course-title">
             <span>Itera &nbsp; / &nbsp; CE351</span>
@@ -358,8 +360,8 @@ export default function App() {
               <div className="guide">
                 <h3>Explore the drawings</h3>
                 <p>
-                  Select the bridge or a floating structure to change a dimension, load position or flow
-                  speed and see the calculation. Use the wind icon to pause background motion.
+                  Tap any structure around the page title to open the five models. Drag a drawing or move
+                  its slider to see the calculation change. Use the wind icon to pause background motion.
                 </p>
                 <button className="link" onClick={() => explore(0)}>
                   Open engineering models <Icon name="arrow" />

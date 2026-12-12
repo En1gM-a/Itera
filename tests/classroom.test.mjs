@@ -13,11 +13,32 @@ const vite = await createServer({
 after(() => vite.close())
 const { Graph } = await vite.ssrLoadModule('/src/Graph.tsx')
 const { Formula } = await vite.ssrLoadModule('/src/ui.tsx')
+const { Blueprint, ModelLab } = await vite.ssrLoadModule('/src/Blueprint.tsx')
 const { Summary } = await vite.ssrLoadModule('/src/Results.tsx')
 const { Setup } = await vite.ssrLoadModule('/src/Setup.tsx')
 const { Compare, Practice, Learn } = await vite.ssrLoadModule('/src/Study.tsx')
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
 const visible = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+
+test('the skyline groups the five named model launchers with the bridge', () => {
+  const html = render(Blueprint, { paused: true, open() {} })
+  const launchers = html.match(/<button[^>]+>/g) ?? []
+  assert.equal(launchers.length, 5)
+  for (const model of ['bridge', 'crane', 'tower', 'beam', 'pipe']) {
+    assert.ok(
+      launchers.some((button) => button.includes(model) && button.includes('aria-haspopup="dialog"')),
+    )
+  }
+})
+
+test('all five models have illustrated controls and only one selection in the picker', () => {
+  const html = render(ModelLab, { index: 3, open() {} })
+  const picker = html.slice(0, html.indexOf('class="experiment"'))
+  assert.equal((picker.match(/<svg/g) ?? []).length, 5)
+  assert.equal((picker.match(/aria-pressed="true"/g) ?? []).length, 1)
+  assert.match(visible(picker), /Bridge Crane Tower Beam Pipe/)
+  assert.match(html, /Steel beam length/)
+})
 
 test('fraction layout groups the numerator and denominator and handles nested terms', () => {
   for (const text of ['1/2', '(x+1)/(x-1)', '2x÷3', 'sin(x)/sqrt(3)']) {
