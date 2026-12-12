@@ -1,0 +1,731 @@
+.study {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.choices {
+  padding: 12px;
+}
+.choices h3 {
+  padding: 17px 14px 10px;
+  font-size: 14px;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+.choices button {
+  padding: 14px 12px;
+  border-radius: 8px;
+  width: 100%;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 15px;
+  text-align: left;
+}
+.choices button:hover,
+.options button:hover {
+  color: var(--blue);
+}
+.choices [aria-pressed='true'],
+.chips [aria-pressed='true'],
+.choice[aria-pressed='true'] {
+  background: var(--light);
+  color: var(--blue);
+}
+.guide,
+.compare,
+.lessonbody {
+  padding: 28px 32px;
+}
+.guide small {
+  color: var(--blue);
+  font-weight: 610;
+}
+.guide h3 {
+  margin: 8px 0;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+.guide p {
+  max-width: 76ch;
+  font-size: 16px;
+}
+.guide code {
+  display: inline-block;
+  background: var(--soft);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.guide .formula {
+  font:
+    21px/1.6 'Cambria Math',
+    Cambria,
+    serif;
+  letter-spacing: 0.2px;
+  padding: 16px 20px;
+  background: var(--light);
+  color: var(--blue);
+  border-radius: 10px;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.lessonbody {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.lessonbody > .between {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lessonbody .math,
+.compare .math {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.lessonbody > .primary { margin-top: 20px }
+.lessonviz {
+  margin-top: 16px;
+  min-height: 385px;
+}
+.lessonviz .playback {
+  min-height: 56px;
+}
+.practice .primary {
+  margin-bottom: 12px;
+}
+.case-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(270px, 38%);
+  gap: 24px;
+  align-items: center;
+}
+.case-diagram {
+  display: block;
+  padding: 6px 10px;
+  width: 100%;
+  background-color: var(--soft);
+  background-image: linear-gradient(var(--ruling) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ruling) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.case-diagram text { fill: var(--ink); stroke: none; text-anchor: middle; font: 550 14px Archivo, sans-serif }
+.case-diagram .variable { font: italic 19px Cambria, serif; fill: var(--blue) }
+.case-diagram .water { stroke: var(--blue) }
+.case-diagram .dimension { stroke: var(--axis); stroke-width: 1.4 }
+.case-diagram .load { stroke: var(--orange); stroke-width: 2.5 }
+@media (max-width: 1000px) {
+  .case-intro { grid-template-columns: 100%; gap: 8px }
+  .case-diagram { max-height: 190px }
+}
+.choice {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  justify-content: start;
+  text-align: left;
+  margin: 5px 0;
+}
+.choice b {
+  display: inline-grid;
+  place-items: center;
+  background: var(--soft);
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+}
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.chips button {
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 14px;
+}
+.feedback {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: var(--warn);
+  background: var(--warnbg);
+}
+.feedback.good { color: var(--success); background: var(--tint) }
+.feedback svg { margin-top: 3px }
+.chips button:hover:not(:disabled) { border-color: var(--blue) }
+.chips button[aria-pressed='true'] {
+  opacity: 1;
+  color: var(--ink);
+}
+.comparison {
+  width: 100%;
+  height: 280px;
+}
+.compare .playback { padding-inline: 0; border-bottom: 1px solid var(--line) }
+.compare .steps td:last-child svg { color: var(--green); margin-right: 7px }
+.compare .steps td:last-child {
+  white-space: normal;
+  min-width: 190px;
+}
+.compare .steps th,
+.compare .steps td {
+  padding: 10px 14px;
+}
+.compare header {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.compare h2 {
+  min-width: 0;
+}
+.compare p {
+  max-width: 82ch;
+}
+.compare .playback + p {
+  font-size: 13px;
+  margin: 12px 0 20px;
+}
+@media (min-width: 781px) and (max-height: 820px) {
+  .navbar { height: 64px }
+  .pagetitle { margin: 20px 0 16px }
+  .workspace .inputs { gap: 16px; padding-block: 17px }
+  .lab { gap: 15px }
+  .summary { padding-block: 16px }
+  .setup header, .graphhead { height: 54px }
+  .playback { min-height: 61px }
+}
+@media (max-width: 1100px) {
+  .graph-tools { gap: 4px }
+  .calculation { padding: 10px 16px; font-size: 13px }
+  .substitution { font-size: 15px }
+  .wrap {
+    width: 94%;
+  }
+  .actions > button span {
+    display: none;
+  }
+  .actions > span {
+    margin: 0 5px;
+  }
+  .actions > .quiet {
+    width: 35px;
+  }
+  nav {
+    gap: 4px;
+  }
+  nav a {
+    padding-inline: 12px;
+  }
+  .workspace,
+  .lab {
+    gap: 15px;
+  }
+  .playback {
+    gap: 12px;
+    padding: 0 15px;
+  }
+  .playback .row {
+    gap: 2px;
+  }
+  .summary {
+    padding: 19px 23px;
+  }
+  .summary > div {
+    padding-left: 22px;
+  }
+  .inputs {
+    padding: 20px;
+  }
+  .setup header,
+  .graphhead {
+    padding: 0 20px;
+  }
+  .study {
+    grid-template-columns: 246px minmax(0, 1fr);
+  }
+  .guide,
+  .compare,
+  .lessonbody {
+    padding: 22px;
+  }
+}
+@media (max-width: 940px) {
+  .course, .focus-step span { display: none }
+  .focus-step { padding: 7px }
+  .summary > svg {
+    display: none;
+  }
+  .summary {
+    grid-template-columns: 1.33fr 0.76fr 1fr 0.85fr;
+  }
+  .workspace {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+  .inputs {
+    padding: 18px 16px;
+    gap: 17px;
+  }
+  .setup header,
+  .graphhead {
+    padding: 0 16px;
+  }
+  nav a {
+    font-size: 14px;
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .legend {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .legend span {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 26px;
+    gap: 6px;
+  }
+  .playback {
+    gap: 9px;
+  }
+  .playback select {
+    width: 54px;
+    padding: 0 2px;
+  }
+  .summary > div {
+    padding-left: 14px;
+  }
+  .summary strong.answer {
+    font-size: 21px;
+  }
+  .actions {
+    gap: 0;
+  }
+  .detailnav > div {
+    gap: 18px;
+  }
+  .keys {
+    gap: 4px;
+  }
+  .choices {
+    padding: 8px;
+  }
+  .study {
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .choices button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 780px) {
+  .compare .scroll { max-height: none }
+  .compare .steps, .compare .steps tbody { display: block }
+  .compare .steps thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .compare .steps tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-top: 1px solid var(--line);
+    align-items: center;
+    padding: 8px 0 14px;
+    gap: 6px;
+  }
+  .compare .steps tbody td {
+    padding: 0;
+    white-space: normal;
+    border: none;
+    text-align: left;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .compare .steps td:first-child button { text-align: left; min-height: 40px }
+  .compare .steps td:nth-child(2) { text-align: right; }
+  .compare .steps td:nth-child(n+3) { grid-column: 1/-1 }
+  .compare .steps td[data-label]::before {
+    content: attr(data-label);
+    color: var(--dim);
+    font: 500 13px Archivo, sans-serif;
+    display: inline-block;
+    min-width: 65px;
+    padding-right: 6px;
+  }
+  .compare .steps td:nth-child(2)::before { min-width: 0 }
+  .course, .focus-step span { display: inline }
+  .focus-step { padding: 8px }
+  .more summary { min-height: 36px }
+  .choices button, .chips button, .keys button { min-height: 42px }
+  .actions > .tool, .playback .tool, .graph-tools button { min-height: 42px; min-width: 40px }
+  input[type='range'] { border-block-width: 16px }
+  .wrap {
+    width: min(94%, 650px);
+  }
+  .navbar {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 59px 48px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  nav a {
+    padding: 0 6px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .actions > button span {
+    display: inline;
+  }
+  .actions > .quiet {
+    width: auto;
+  }
+  .pagetitle {
+    margin: 24px 0 18px;
+  }
+  h1 {
+    font-size: 27px;
+    letter-spacing: -1px;
+  }
+  .workspace,
+  .study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inputs {
+    padding: 18px 20px 20px;
+    gap: 16px;
+  }
+  .setup header,
+  .graphhead {
+    height: 53px;
+    padding: 0 20px;
+  }
+  .viz {
+    min-height: 425px;
+  }
+  .plot {
+    min-height: 290px;
+  }
+  .summary {
+    grid-template-columns: 1.18fr 1fr;
+    gap: 18px 0;
+  }
+  .summary > div {
+    padding: 0 4px 0 16px;
+  }
+  .summary > div:nth-child(odd) {
+    border: 0;
+    padding-left: 0;
+  }
+  .summary strong {
+    font-size: 19px;
+  }
+  .summary .answer {
+    column-gap: 3px;
+  }
+  .detailnav {
+    padding: 0 14px;
+    gap: 6px;
+  }
+  .detailnav > div {
+    gap: 10px;
+  }
+  .detailnav > div button {
+    font-size: 14px;
+    height: 53px;
+  }
+  .detailnav .quiet span {
+    display: none;
+  }
+  .scroll :is(th, td) {
+    padding: 12px 17px;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .choices button {
+    width: auto;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .choices h3,
+  .choices svg {
+    display: none;
+  }
+  .guide,
+  .compare,
+  .lessonbody {
+    padding: 18px;
+  }
+  .matrixview {
+    max-height: 460px;
+  }
+  .full .matrixview {
+    max-height: none;
+  }
+  .switch button {
+    padding: 0 12px;
+  }
+  .keys button {
+    height: 37px;
+  }
+  input:not([type='range']),
+  .select select {
+    font-size: 16px;
+  }
+  .matrixedit input[type='number'] {
+    font-size: 14px;
+  }
+  .study .plot {
+    min-height: 270px;
+  }
+  .playback .row {
+    gap: 6px;
+  }
+  .full .plot {
+    min-height: 80px;
+  }
+  .viz.full {
+    min-height: 0;
+  }
+}
+@media (max-width: 590px) {
+  .focus-step span { display: none }
+  .graph-tools { gap: 0 }
+  .graphhead { padding-right: 6px }
+  .course { font-size: 12px; margin-left: 3px; padding-left: 9px }
+  .calculation { padding: 10px 14px; gap: 4px; flex-direction: column; align-items: start }
+  .comparison { font-size: 11px }
+  .compare .playback { gap: 4px }
+  .compare .playback button.link { font-size: 12px }
+  .compare .playback .row { gap: 0 }
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .pagetitle {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 20px 0 14px;
+  }
+  .switch button {
+    flex: 1;
+    padding: 0 4px;
+    height: 38px;
+  }
+  .actions > button span {
+    display: none;
+  }
+  .actions > .quiet {
+    width: 35px;
+  }
+  .actions {
+    gap: 2px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 3px;
+  }
+  nav a svg {
+    width: 16px;
+  }
+  .inputs {
+    padding: 16px;
+  }
+  .graphhead,
+  .setup header {
+    padding: 0 14px;
+  }
+  .legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .legend b {
+    width: 17px;
+  }
+  .playback {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 11px 14px 12px;
+    gap: 5px 8px;
+  }
+  .playback input[type='range'] {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .playback .row {
+    gap: 3px;
+  }
+  .playback select {
+    width: 62px;
+  }
+  .zoombar {
+    right: 9px;
+    bottom: 10px;
+  }
+  .zoombar .tool {
+    height: 32px;
+    width: 32px;
+  }
+  .ticks {
+    font-size: 10px;
+  }
+  .labels {
+    font-size: 16px;
+  }
+  .summary {
+    padding: 17px 12px 17px 16px;
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .summary .answer .tool {
+    width: 24px;
+  }
+  .summary strong.answer {
+    font-size: 19px;
+  }
+  .summary > div > span,
+  .summary .status {
+    font-size: 13px;
+  }
+  .detailnav > div {
+    justify-content: space-between;
+    flex: 1;
+    gap: 6px;
+  }
+  .detailnav > div button {
+    font-size: 12px;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+  }
+  .detailnav > div svg {
+    display: none;
+  }
+  .detailnav {
+    padding: 0 10px;
+  }
+  .detailnav .quiet {
+    min-width: 27px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .guide .formula {
+    font-size: 17px;
+    padding: 12px;
+  }
+  .guide p {
+    font-size: 15px;
+  }
+  .compare header {
+    gap: 8px;
+  }
+  .chips button,
+  .choices button {
+    padding: 10px 8px;
+  }
+  .matrixview {
+    padding: 14px 8px;
+  }
+  .matrixview code {
+    font-size: 12px;
+  }
+  .matrix td {
+    padding: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .course { display: none }
+  .graphhead { padding: 0 6px 0 10px }
+  .graph-tools button { min-width: 32px; width: 32px }
+  .legend b { width: 13px }
+  .compare .playback .tool { min-width: 32px }
+  .playback { gap: 4px; padding-inline: 9px }
+  .playback .row { gap: 1px }
+  .playback .tool { min-width: 32px; width: 32px }
+  .playback select { width: 54px; font-size: 13px }
+  .playback span { font-size: 12px }
+  .summary { grid-template-columns: 1.28fr 1fr }
+  .summary .status { gap: 4px; flex-wrap: nowrap; font-size: 12px }
+  .summary .status svg { width: 14px }
+  .detailnav { padding-inline: 6px }
+  .detailnav > div { gap: 4px }
+  .wrap {
+    width: calc(100% - 18px);
+  }
+  nav a svg {
+    display: none;
+  }
+  .inputs {
+    padding: 12px;
+  }
+  .legend span {
+    gap: 4px;
+  }
+  .legend {
+    gap: 7px;
+  }
+  .summary {
+    padding: 14px 10px;
+  }
+  .summary > div {
+    padding-left: 8px;
+  }
+  .summary strong.answer {
+    font-size: 17px;
+  }
+  .summary .status {
+    padding: 5px 6px;
+  }
+  .summary strong {
+    font-size: 16px;
+  }
+  .switch button {
+    font-size: 13px;
+  }
+  .detailnav > div button {
+    font-size: 11px;
+  }
+  .matrixedit {
+    gap: 2px;
+  }
+}
+@media (max-height: 520px) {
+  .viz.full .graphhead { height: 44px; padding-inline: 12px }
+  .viz.full .plot { min-height: 80px }
+  .viz.full .calculation { min-height: 0; padding-block: 4px; flex-direction: row }
+  .viz.full .playback { min-height: 50px; padding-block: 4px }
+  .viz.full { overflow: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

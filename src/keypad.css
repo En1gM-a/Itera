@@ -1,0 +1,412 @@
+.shortcuts {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(82px, 2.25fr);
+}
+.keys .open-keypad {
+  font:
+    600 13px Archivo,
+    sans-serif;
+  color: var(--blue);
+  background: var(--light);
+  border-color: color-mix(in srgb, var(--blue) 22%, var(--line));
+  gap: 5px;
+}
+.keys .open-keypad:hover {
+  color: white;
+  background: var(--action);
+}
+dialog:has(.calculator) {
+  width: min(464px, 96%);
+  max-width: calc(100% - 12px);
+  max-height: calc(100dvh - 16px);
+  overscroll-behavior: contain;
+}
+dialog:has(.calculator) header {
+  height: 56px;
+  padding-inline: 20px 13px;
+}
+.calculator {
+  --key-height: clamp(40px, 5.5dvh, 47px);
+  padding: 16px 19px 19px;
+}
+.calc-screen {
+  padding: 10px 14px 6px;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 2px 5px #14213905;
+  border-radius: 12px;
+}
+.calc-screen:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--light);
+}
+.calc-preview {
+  font-size: 27px;
+  line-height: 39px;
+  height: 41px;
+  text-align: right;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.calc-preview > .math:first-child:not(:only-child) {
+  color: var(--dim);
+  font-style: italic;
+}
+.calc-screen input:not([type='range']) {
+  text-align: right;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  height: 35px;
+  padding: 0;
+  background: transparent;
+  color: var(--dim);
+  font:
+    16px Jet,
+    monospace;
+  caret-color: var(--blue);
+}
+.calc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 7px;
+}
+.calc-toolbar span {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--dim);
+  margin-right: auto;
+}
+.calc-toolbar .tool {
+  height: 39px;
+  width: 41px;
+}
+.calc-toolbar .tool:nth-of-type(3) {
+  margin-left: 10px;
+}
+.calc-keys {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(6, 1fr);
+}
+.calc-keys button {
+  height: var(--key-height);
+  font-size: 16px;
+  font-weight: 540;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 2px 0 var(--line);
+  touch-action: manipulation;
+  user-select: none;
+}
+.scientific button {
+  font-family: 'Cambria Math', Cambria, serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+.fraction-key {
+  display: flex;
+  flex-direction: column;
+  line-height: 14px;
+  font-size: 15px;
+  min-width: 15px;
+}
+.fraction-key i:first-child {
+  padding-bottom: 1px;
+  border-bottom: 1px solid;
+}
+.fraction {
+  display: inline-grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto auto;
+  vertical-align: middle;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.87em;
+  line-height: 1.05;
+  margin: 0 0.09em;
+}
+.fraction .fraction {
+  font-size: 0.93em;
+}
+.math-operator {
+  margin-inline: 0.14em;
+}
+.numerator,
+.denominator {
+  padding: 0.08em 0.18em;
+  min-width: 1.1em;
+}
+.numerator {
+  border-bottom: 1.45px solid currentColor;
+}
+.stacked sup {
+  vertical-align: super;
+}
+.stacked sup:has(.fraction) {
+  display: inline-block;
+  vertical-align: 0.6em;
+  line-height: 1;
+  font-size: 0.78em;
+}
+.equation:has(.stacked) {
+  height: auto;
+  min-height: 60px;
+  padding-block: 5px;
+}
+.overlay:has(.stacked) {
+  display: grid;
+  align-items: center;
+}
+.overlay:has(.stacked) > * {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.overlay > .stacked.math {
+  position: static;
+  display: block;
+  line-height: 1.25;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  text-overflow: clip;
+}
+.overlay:has(.stacked):focus-within input:is(#equation, #iteration) {
+  height: 27px;
+  padding: 0;
+}
+.overlay:focus-within > .math.stacked {
+  grid-area: 2/1;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.guide .formula:has(.fraction),
+.lessonbody .math.stacked,
+.compare .math.stacked,
+.options .math.stacked {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.lessonbody .math.stacked,
+.compare .math.stacked {
+  line-height: 1.7;
+}
+.calc-preview:has(.fraction) {
+  display: block;
+  height: auto;
+  min-height: 2.2em;
+  max-height: 5em;
+  overflow: auto;
+  line-height: 1.15;
+  font-size: 26px;
+  padding: 5px 2px;
+}
+.calc-screen.visual {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 94px;
+  padding: 6px 12px;
+}
+.calc-screen.visual input:not([type='range']) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.calc-preview .fraction {
+  font-size: 0.91em;
+}
+.calc-preview :is(.numerator, .denominator) {
+  cursor: text;
+  border-radius: 3px;
+  padding: 0.13em 0.27em;
+}
+.calc-preview .numerator {
+  border-radius: 3px 3px 0 0;
+}
+.calc-preview :is(.numerator, .denominator):hover {
+  background: var(--light);
+}
+.calc-preview [data-active='true'] {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel));
+}
+.math-blank {
+  color: var(--muted);
+}
+.fraction-tip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.math-caret {
+  display: inline-block;
+  vertical-align: -0.12em;
+  height: 1em;
+  width: 2px;
+  background: var(--blue);
+  margin-inline: -1px;
+  pointer-events: none;
+}
+.source-switch {
+  color: var(--dim);
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 6px;
+}
+.source-switch[aria-pressed='true'],
+.source-switch:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+@media (max-height: 710px) {
+  .calc-screen.visual {
+    min-height: 79px;
+    padding: 3px 9px;
+  }
+  .calc-preview:has(.fraction) {
+    font-size: 22px;
+  }
+}
+.numeric {
+  margin-top: 13px;
+  grid-template-columns: repeat(5, 1fr);
+}
+.numeric button {
+  height: calc(var(--key-height) + 3px);
+  font-size: 19px;
+  font-weight: 600;
+  background: var(--panel);
+}
+.numeric .zero {
+  grid-column: span 2;
+}
+.numeric .erase {
+  color: var(--warn);
+  background: var(--warnbg);
+  font-size: 16px;
+}
+.numeric .operator,
+.numeric .variable {
+  font-size: 21px;
+  color: var(--blue);
+  background: var(--light);
+}
+.numeric .variable {
+  font:
+    italic 600 23px 'Cambria Math',
+    serif;
+}
+.calc-keys button:disabled {
+  opacity: 0.42;
+}
+@media (hover: hover) {
+  .calc-keys button:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--light);
+  }
+}
+.calculator .calc-keys button:active:not(:disabled) {
+  transform: translateY(2px);
+  background: var(--action);
+  color: white;
+  box-shadow: none;
+}
+.calc-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 17px;
+}
+.calc-buttons button:first-child {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.calc-buttons button:first-child:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+#keypad-error {
+  margin: 12px 0 -6px;
+  padding: 8px 10px;
+}
+@media (max-width: 480px) {
+  .calculator {
+    padding: 12px;
+  }
+  .calc-keys {
+    gap: 6px;
+  }
+  .scientific button {
+    font-size: 16px;
+  }
+  .calc-toolbar .tool {
+    min-width: 40px;
+  }
+}
+@media (max-height: 710px) {
+  .calculator {
+    --key-height: clamp(33px, 5.95dvh, 40px);
+    padding-block: 10px 14px;
+  }
+  dialog:has(.calculator) header {
+    height: 46px;
+  }
+  .calc-screen {
+    padding-block: 4px;
+  }
+  .calc-preview {
+    font-size: 23px;
+    height: 33px;
+    line-height: 32px;
+  }
+  .calc-toolbar {
+    margin: 2px 0 4px;
+  }
+  .calc-keys {
+    gap: 5px;
+  }
+  .numeric {
+    margin-top: 10px;
+  }
+  .calc-buttons {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .shortcuts {
+    gap: 3px;
+  }
+  .keys .open-keypad {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .scientific button {
+    font-size: 15px;
+  }
+  .calculator {
+    padding-inline: 9px;
+  }
+  .calc-toolbar {
+    gap: 1px;
+  }
+  .calc-toolbar .tool:nth-of-type(3) {
+    margin-left: 2px;
+  }
+}
