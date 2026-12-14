@@ -22,7 +22,7 @@ const visible = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('the intro names Itera, offers immediate entry and pause, and layers the dawn scene', async () => {
   const { Intro } = await vite.ssrLoadModule('/src/Intro.tsx')
-  const html = render(Intro, { duration: 3500, still: false, onFinish() {} })
+  const html = render(Intro, { duration: 4000, still: false, onFinish() {} })
   assert.match(html, /data-short="false"/)
   assert.match(visible(html), /CE351 Itera Numerical methods for civil engineering/)
   assert.match(visible(html), /Open solver/)

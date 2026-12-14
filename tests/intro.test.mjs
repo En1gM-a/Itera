@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { introClock, introDuration } from '../src/intro.ts'
 
-test('the homepage uses 3.5 seconds for a new visitor and 2 for a returning visitor', () => {
-  assert.equal(introDuration('', false), 3500)
+test('the homepage uses 4 seconds for a new visitor and 2 for a returning visitor', () => {
+  assert.equal(introDuration('', false), 4000)
   assert.equal(introDuration('', true), 2000)
   for (const link of ['#solve', '#learn', '#compare', '#ce-practice']) {
     assert.equal(introDuration(link, false), 0)
@@ -34,7 +34,7 @@ test('static mode keeps the whole viewing interval and skips without waiting for
   assert.deepEqual(events, ['finish'])
 })
 
-for (const duration of [3500, 2000]) {
+for (const duration of [4000, 2000]) {
   test('the handoff occupies the last 900 ms of ' + duration + ' visible milliseconds', (t) => {
     const { clock, events, tick } = setup(t, duration)
     clock.setRunning(true)
@@ -50,7 +50,7 @@ for (const duration of [3500, 2000]) {
 }
 
 test('an unseen or paused scene keeps its remaining time, even during the handoff', (t) => {
-  const { clock, events, tick } = setup(t, 3500)
+  const { clock, events, tick } = setup(t, 4000)
   tick(7000)
   clock.setRunning(true)
   tick(1500)
@@ -58,7 +58,7 @@ test('an unseen or paused scene keeps its remaining time, even during the handof
   tick(12000)
   assert.deepEqual(events, [])
   clock.setRunning(true)
-  tick(1100)
+  tick(1600)
   assert.deepEqual(events, ['exit'])
   tick(400)
   clock.setRunning(false)
@@ -70,7 +70,7 @@ test('an unseen or paused scene keeps its remaining time, even during the handof
 })
 
 test('Open solver skips a paused intro and repeated activations do not restart it', (t) => {
-  const { clock, events, tick } = setup(t, 3500)
+  const { clock, events, tick } = setup(t, 4000)
   clock.setRunning(true)
   tick(210)
   clock.setRunning(false)

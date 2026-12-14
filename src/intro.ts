@@ -3,7 +3,7 @@ export const returnDuration = 2000
 
 export function introDuration(hash: string, seen: boolean) {
   if (hash) return 0
-  return seen ? returnDuration : 3500
+  return seen ? returnDuration : 4000
 }
 
 // Schedule only the next boundary. Motion and CSS handle the frames in between.
