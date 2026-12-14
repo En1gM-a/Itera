@@ -1,14 +1,15 @@
-export const handoff = 500
+export const handoff = 900
+export const returnDuration = 2000
 
 export function introDuration(hash: string, seen: boolean) {
   if (hash) return 0
-  return seen ? 2000 : 5000
+  return seen ? returnDuration : 3500
 }
 
-// Schedule only the next boundary. CSS handles all the frames in between.
-export function introClock(duration: number, onExit: () => void, onFinish: () => void) {
+// Schedule only the next boundary. Motion and CSS handle the frames in between.
+export function introClock(duration: number, onExit: () => void, onFinish: () => void, still = false) {
   let phase: 'scene' | 'exit' | 'done' = 'scene'
-  let remaining = duration - handoff
+  let remaining = still ? duration : duration - handoff
   let started = 0
   let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -26,12 +27,12 @@ export function introClock(duration: number, onExit: () => void, onFinish: () =>
 
   function advance() {
     timer = undefined
-    if (phase === 'scene') {
+    if (phase === 'scene' && !still) {
       phase = 'exit'
       remaining = handoff
       onExit()
       setRunning(true)
-    } else if (phase === 'exit') {
+    } else if (phase !== 'done') {
       phase = 'done'
       onFinish()
     }

@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { animateMini, type AnimationPlaybackControls } from 'motion/react'
 import { Brand, Icon } from './ui.tsx'
 import { DawnBridge } from './DawnBridge.tsx'
-import { handoff, introClock } from './intro.ts'
+import { handoff, introClock, returnDuration } from './intro.ts'
 import './intro.css'
 
 type IntroProps = {
@@ -11,27 +12,29 @@ type IntroProps = {
   destination?: string
 }
 
-// Measure once, when leaving, so a phone can rotate during the sunrise.
-function align(source: HTMLElement, target: string, widthRatio = 1) {
-  const from = source.getBoundingClientRect()
-  const to = document.querySelector(target)?.getBoundingClientRect()
-  if (!to?.width || !from.width) return
+// The two illustrations have different crops. Align the towers and road, not the SVG edges.
+function landing(from: DOMRect, to: DOMRect, bridge = false) {
   const x = to.left + to.width / 2 - from.left - from.width / 2
   const y = to.top + to.height / 2 - from.top - from.height / 2
-  const scale = (to.width / from.width) * widthRatio
-  source.style.setProperty('--landing', `translate(${x}px, ${y}px) scale(${scale})`)
+  const scale = to.width / from.width
+  if (!bridge) return `translate3d(${x}px,${y}px,0) scale(${scale},${scale})`
+  const sx = (scale * (246 / 600)) / (466 / 880)
+  const sy = ((to.height / from.height) * (96 / 126)) / (285 / 465)
+  const road = y + to.height * (86 / 126 - 0.5) - from.height * sy * (284 / 465 - 0.5)
+  return `translate3d(${x}px,${road}px,0) scale(${sx},${sy})`
 }
 
 export function Intro({ duration, still, onFinish, destination = 'Solve' }: IntroProps) {
   const logo = useRef<HTMLHeadingElement>(null)
   const scene = useRef<HTMLDivElement>(null)
   const clock = useRef<ReturnType<typeof introClock> | null>(null)
+  const flights = useRef<AnimationPlaybackControls[]>([])
   const [paused, setPaused] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
   useLayoutEffect(() => {
-    const timer = introClock(duration, () => setLeaving(true), onFinish)
+    const timer = introClock(duration, () => setLeaving(true), onFinish, still)
     clock.current = timer
     const visibility = () => setHidden(document.hidden)
     const escape = (event: KeyboardEvent) => {
@@ -45,25 +48,51 @@ export function Intro({ duration, still, onFinish, destination = 'Solve' }: Intr
       document.removeEventListener('visibilitychange', visibility)
       document.removeEventListener('keydown', escape)
     }
-  }, [duration, onFinish])
+  }, [duration, onFinish, still])
 
   const stopped = hidden || (paused && !leaving)
   useLayoutEffect(() => {
     clock.current?.setRunning(!stopped)
-  }, [stopped, duration, onFinish])
+  }, [stopped, duration, onFinish, still])
 
   useLayoutEffect(() => {
     if (!leaving || still) return
-    align(logo.current!, '.navbar .brand')
-    // Match the spacing of the two towers in the smaller header illustration.
-    align(scene.current!, '.skyline .bridge', 0.78)
+    const brand = document.querySelector('.navbar .brand')
+    const bridge = document.querySelector('.skyline .bridge')
+    if (!brand || !bridge) return
+
+    // Read both destinations before starting any motion. Only transform and opacity change.
+    const mark = logo.current!
+    const art = scene.current!
+    const markEnd = landing(mark.getBoundingClientRect(), brand.getBoundingClientRect())
+    const artEnd = landing(art.getBoundingClientRect(), bridge.getBoundingClientRect(), true)
+    const duration = handoff / 1000
+    const glide = (el: HTMLElement, end: string, delay: number) =>
+      animateMini(
+        el,
+        { transform: ['translate3d(0px,0px,0) scale(1,1)', end] },
+        { duration: duration * 0.78, delay, ease: [0.45, 0, 0.17, 1] },
+      )
+    const controls = [glide(mark, markEnd, 0), glide(art, artEnd, duration * 0.04)]
+    flights.current = controls
+    return () => {
+      for (const track of controls) track.cancel()
+      flights.current = []
+    }
   }, [leaving, still])
+
+  useLayoutEffect(() => {
+    for (const track of flights.current) {
+      if (hidden) track.pause()
+      else track.play()
+    }
+  }, [hidden, leaving])
 
   return (
     <section
       className="dawn-intro"
       aria-label="Welcome to Itera"
-      data-short={duration < 5000}
+      data-short={duration === returnDuration}
       data-still={still}
       data-paused={stopped}
       data-leaving={leaving}

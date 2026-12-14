@@ -6,7 +6,7 @@ import { Guide } from './Results.tsx'
 import { Graph, MatrixView } from './Graph.tsx'
 import { CaseDiagram } from './CaseDiagram.tsx'
 type Run = { run: (v: Problem) => void }
-type Props = Run & { p: Problem }
+type Props = Run & { p: Problem; covered?: boolean }
 function demo(p: Problem, name: string) {
   const different = roots.includes(p.method) !== roots.includes(name)
   const q = { ...(different ? example : p), method: name }
@@ -15,7 +15,7 @@ function demo(p: Problem, name: string) {
   const sample = { ...example, method: name }
   return { q: sample, r: solve(sample), issue: attempt.message }
 }
-export function Learn({ p, run }: Props) {
+export function Learn({ p, run, covered }: Props) {
   const [name, change] = useState(p.method)
   const [index, seek] = useState(0),
     [full, expand] = useState(false)
@@ -27,13 +27,13 @@ export function Learn({ p, run }: Props) {
     seek(step)
   }
   useEffect(() => {
-    if (!playing) return
+    if (!playing || covered) return
     const id = setTimeout(() => {
       if (index + 1 >= last) jump(last)
       else seek(index + 1)
     }, 1450)
     return () => clearTimeout(id)
-  }, [playing, index, last])
+  }, [playing, covered, index, last])
   return (
     <div className="study">
       <aside className="panel choices">
@@ -134,7 +134,7 @@ export function Learn({ p, run }: Props) {
 }
 const colors = ['var(--blue)', 'var(--orange)', 'var(--green)', '#b75489', '#349cba']
 const patterns = ['', '9 4', '4 4', '11 3 2 3', '2 3']
-export function Compare({ p, run }: Props) {
+export function Compare({ p, run, covered }: Props) {
   const single = roots.includes(p.method),
     names = single ? roots : systems
   const [chosen, choose] = useState(() =>
@@ -153,7 +153,7 @@ export function Compare({ p, run }: Props) {
     seek(next)
   }
   useEffect(() => {
-    if (!playing) return
+    if (!playing || covered) return
     const id = setTimeout(
       () => {
         if (step + 1 >= max) jump(null)
@@ -162,7 +162,7 @@ export function Compare({ p, run }: Props) {
       Math.max(70, Math.min(700, 12000 / max)),
     )
     return () => clearTimeout(id)
-  }, [playing, step, max])
+  }, [playing, covered, step, max])
   const plot = useRef<HTMLDivElement>(null)
   const [width, resize] = useState(800)
   useLayoutEffect(() => {

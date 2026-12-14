@@ -1,15 +1,16 @@
 body:has(.dawn-intro) {
   overflow: hidden;
 }
+/* Reserve exactly the space the workspace scrollbar will occupy after entry. */
+.app[inert] {
+  height: 100dvh;
+  overflow: auto;
+}
 .app[inert] :is(.blueprint, .skyline) * {
   animation-play-state: paused;
 }
 .dawn-intro + .app :is(.navbar .brand, .skyline) {
   opacity: 0;
-}
-.dawn-intro[data-leaving='true'] + .app :is(.navbar .brand, .skyline) {
-  opacity: 1;
-  animation: dawn-appear 105ms 395ms ease both;
 }
 
 .dawn-intro {
@@ -26,10 +27,9 @@ body:has(.dawn-intro) {
   --hills: #385e8c;
   --scene-height: min(48dvh, 83vw);
   --settle: cubic-bezier(0.2, 0.7, 0.18, 1);
-  --sweep: cubic-bezier(0.42, 0, 0.15, 1);
-  --intro-time: 1s;
-  --rise: 110px;
-  --travel: -196px;
+  --intro-time: 0.82s;
+  --rise: 92px;
+  --travel: -135px;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -57,7 +57,7 @@ body:has(.dawn-intro) {
 .dawn-intro[data-short='true'] {
   --intro-time: 0.46s;
   --rise: 37px;
-  --travel: -74px;
+  --travel: -57px;
 }
 .dawn-intro::before,
 .dawn-intro::after {
@@ -116,15 +116,25 @@ body:has(.dawn-intro) {
   align-items: center;
   line-height: 1;
   font-size: clamp(46px, min(19vw, 14dvh), 148px);
-  letter-spacing: -0.053em;
-  gap: 0.22em;
-  font-weight: 770;
+  letter-spacing: -0.047em;
+  gap: 0.31em;
+  font-weight: 750;
   animation: dawn-settle calc(0.8 * var(--intro-time)) var(--settle) both;
 }
 .dawn-copy .brand svg {
-  height: 1.18em;
-  width: 1.18em;
+  height: 1.31em;
+  width: 1.31em;
   overflow: visible;
+}
+@media (max-width: 940px) {
+  .dawn-copy .brand {
+    gap: 0.23em;
+    letter-spacing: -0.052em;
+  }
+  .dawn-copy .brand svg {
+    width: 1.23em;
+    height: 1.23em;
+  }
 }
 .dawn-copy .brand path {
   transform-box: fill-box;
@@ -413,29 +423,53 @@ body:has(.dawn-intro) {
 .dawn-intro[data-leaving='true'] {
   pointer-events: none;
 }
-.dawn-intro[data-leaving='true'] :is(h1, .dawn-art) {
-  animation: dawn-land var(--handoff) var(--sweep) both;
+.dawn-intro[data-leaving='true'] h1 {
+  animation: dawn-clear calc(0.15 * var(--handoff)) calc(0.8 * var(--handoff)) ease both;
+}
+.dawn-intro[data-leaving='true'] .dawn-art {
+  animation: dawn-frame var(--handoff) ease both;
+}
+.dawn-intro[data-leaving='true'] .dawn-banks {
+  animation: dawn-clear calc(0.48 * var(--handoff)) ease-in-out both;
 }
 .dawn-intro[data-leaving='true'] :is(.dawn-course, p, button),
 .dawn-intro[data-leaving='true']::after {
-  animation: dawn-clear calc(0.44 * var(--handoff)) ease both;
+  animation: dawn-clear calc(0.24 * var(--handoff)) ease both;
 }
 .dawn-intro[data-leaving='true']::before {
-  animation: dawn-clear var(--handoff) ease both;
+  animation: dawn-clear calc(0.61 * var(--handoff)) calc(0.24 * var(--handoff)) ease-in-out both;
 }
-@keyframes dawn-land {
+/* Keep the header artwork hidden until the moving artwork reaches the same bounds. */
+.dawn-intro[data-leaving='true'] + .app :is(.navbar .brand, .skyline) {
+  opacity: 1;
+  animation: dawn-appear 150ms 710ms ease both;
+}
+.dawn-intro[data-leaving='true'] + .app .skyline {
+  animation-delay: 645ms;
+}
+.dawn-intro + .app .skyline .truck {
+  opacity: 0;
+}
+.skyline .truck {
+  transition: opacity 0.28s ease-out;
+}
+.dawn-intro[data-leaving='true'] + .app :is(.title-copy, .switch, .browse-models, .floating) {
+  animation: dawn-appear 320ms 480ms ease both;
+}
+.dawn-intro[data-leaving='true'] + .app :is(main > :not(.pagetitle), footer) {
+  animation: dawn-settle 380ms 500ms cubic-bezier(0.2, 0.7, 0.18, 1) both;
+}
+@keyframes dawn-frame {
   0% {
-    transform: none;
+    clip-path: inset(-25% -300% -80%);
     opacity: 1;
   }
-  74% {
+  65% {
+    clip-path: inset(-8% -12% 0%);
     opacity: 1;
-  }
-  84% {
-    transform: var(--landing, none);
   }
   100% {
-    transform: var(--landing, none);
+    clip-path: inset(-8% -12% 0%);
     opacity: 0;
   }
 }
@@ -446,14 +480,16 @@ body:has(.dawn-intro) {
 }
 .dawn-intro[data-paused='true'] *,
 .dawn-intro[data-paused='true']::before,
-.dawn-intro[data-paused='true']::after {
-  animation-play-state: paused;
+.dawn-intro[data-paused='true']::after,
+.dawn-intro[data-paused='true'] + .app * {
+  animation-play-state: paused !important;
 }
 .dawn-intro[data-still='true'] *,
 .dawn-intro[data-still='true']::before,
-.dawn-intro[data-still='true']::after {
-  animation: none;
-  transition: none;
+.dawn-intro[data-still='true']::after,
+.dawn-intro[data-still='true'] + .app * {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (max-aspect-ratio: 3/4) {

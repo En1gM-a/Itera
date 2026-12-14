@@ -40,6 +40,7 @@ export default function App() {
     requestAnimationFrame(() => document.querySelector('main')?.focus({ preventScroll: true }))
   }, [])
   const [modal, setModal] = useState('')
+  const covered = intro > 0 || !!modal
   const [dark, setDark] = useState(() => stored('dark', false))
   const reduce = useReducedMotion()
   const [still, setStill] = useState(() => stored('still', false))
@@ -90,13 +91,13 @@ export default function App() {
     save('dark', dark)
   }, [dark])
   useEffect(() => {
-    if (!playing) return
+    if (!playing || covered) return
     const timer = setTimeout(() => {
       if (index < n - 1) seek(index + 1)
       else setPlaying(false)
     }, 1250 / speed)
     return () => clearTimeout(timer)
-  }, [playing, index, n, speed])
+  }, [playing, covered, index, n, speed])
   useEffect(() => {
     if (!full) return
     const key = (e: KeyboardEvent) => {
@@ -234,7 +235,7 @@ export default function App() {
             <button className="browse-models" aria-haspopup="dialog" onClick={() => explore(model)}>
               <Icon name="layers" size={17} /> Models
             </button>
-            <Blueprint open={explore} paused={paused || !!modal || full || intro > 0} />
+            <Blueprint open={explore} paused={paused || covered || full} />
             {page === 0 && mode}
           </div>
           {page === 0 ? (
@@ -345,9 +346,9 @@ export default function App() {
               )}
             </div>
           ) : page === 1 ? (
-            <Learn p={p} run={run} />
+            <Learn p={p} run={run} covered={covered} />
           ) : page === 2 ? (
-            <Compare p={p} run={run} />
+            <Compare p={p} run={run} covered={covered} />
           ) : (
             <Practice run={run} progress={practice} update={setPractice} />
           )}
@@ -382,7 +383,6 @@ export default function App() {
                   className="link"
                   onClick={() => {
                     setModal('')
-                    setPlaying(false)
                     window.scrollTo(0, 0)
                     setIntro(introDuration('', false))
                   }}

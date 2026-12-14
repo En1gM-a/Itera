@@ -14,7 +14,7 @@ Solve equations and linear systems, compare numerical methods, and explore civil
 
 ## Bridge at Dawn
 
-The homepage opens with a five-second sunrise on the first visit and a two-second version after that on the same browser. Use **Open solver** or Escape to enter immediately, or pause the intro with the timer button. Switching tabs pauses the timer. Reduced motion displays a still illustration. If local storage is unavailable, each new visit uses the five-second version.
+The homepage opens with a 3.5-second sunrise on the first visit and a two-second version after that on the same browser. Both times include the transition to Solve. Use **Open solver** or Escape to skip ahead, or pause the intro with the timer button. Switching tabs pauses the timer. Reduced motion displays a still illustration. If local storage is unavailable, each new visit uses the 3.5-second version.
 
 Bookmark [Solve](https://en1gm-a.github.io/Itera/#solve), [Learn](https://en1gm-a.github.io/Itera/#learn), [Compare](https://en1gm-a.github.io/Itera/#compare) or [CE Practice](https://en1gm-a.github.io/Itera/#ce-practice) for direct access. **Help → Replay intro** shows the full scene again and returns to the current section.
 

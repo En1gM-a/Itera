@@ -123,7 +123,8 @@ export const DawnBridge = memo(function DawnBridge() {
       <defs>
         <linearGradient id="dawn-sea" x2="0" y2="1">
           <stop stopColor="var(--sea-far)" />
-          <stop offset="1" stopColor="var(--sea-near)" />
+          <stop offset=".34" stopColor="var(--sea-near)" />
+          <stop offset="1" stopColor="var(--sea-near)" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="dawn-disk" x2="0" y2="1">
           <stop stopColor="#ffbc57" />
@@ -139,52 +140,66 @@ export const DawnBridge = memo(function DawnBridge() {
           <stop offset="1" stopColor="#ffeac9" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <g className="dawn-sun">
-        <ellipse cx="566" cy="171" rx="445" ry="210" fill="url(#dawn-halo)" />
-        <circle cx="566" cy="170" r="76" fill="url(#dawn-disk)" />
-      </g>
-      <g className="dawn-clouds" stroke="currentColor" fill="none" strokeLinecap="round" strokeWidth="2">
-        <path d="M-142 152h296m-208 15h342m-212-14 19-8q16-20 41-8 13-50 58-13 20-10 43 17h67M-556 174h230m-115-9h225" />
-        <path d="M552 123h133m-55 0q26-21 44-12 11-38 50-14 14-2 26 13h90m-167 28h206M968 144h174m-53 9h227" />
-      </g>
-      <g className="dawn-flock">
-        <g transform="translate(295 83) rotate(-12)">
-          <Bird />
+      <g className="dawn-banks">
+        <g className="dawn-sun">
+          <ellipse cx="566" cy="171" rx="445" ry="210" fill="url(#dawn-halo)" />
+          <circle cx="566" cy="170" r="76" fill="url(#dawn-disk)" />
         </g>
-        <g transform="translate(332 56) scale(.72) rotate(6)">
-          <Bird />
+        <g
+          className="dawn-clouds"
+          stroke="currentColor"
+          fill="none"
+          strokeLinecap="round"
+          strokeWidth="2"
+        >
+          <path d="M-142 152h296m-208 15h342m-212-14 19-8q16-20 41-8 13-50 58-13 20-10 43 17h67M-556 174h230m-115-9h225" />
+          <path d="M552 123h133m-55 0q26-21 44-12 11-38 50-14 14-2 26 13h90m-167 28h206M968 144h174m-53 9h227" />
         </g>
-        <g transform="translate(363 92) scale(.62) rotate(-6)">
-          <Bird />
+        <g className="dawn-flock">
+          <g transform="translate(295 83) rotate(-12)">
+            <Bird />
+          </g>
+          <g transform="translate(332 56) scale(.72) rotate(6)">
+            <Bird />
+          </g>
+          <g transform="translate(363 92) scale(.62) rotate(-6)">
+            <Bird />
+          </g>
         </g>
-      </g>
-      <g className="dawn-mountains">
-        <path d={ridge(213, 94)} fill="var(--ridge-far)" />
-        <path d={ridge(252, 86)} fill="var(--ridge-mid)" />
-        <path d={ridge(283, 68)} fill="var(--ridge-near)" />
-      </g>
-      <g className="dawn-city">
-        <path d={buildings(0)} fill="var(--city-far)" />
-        <path d={buildings(1)} fill="var(--city-near)" />
-        <path fill="#517dac" d="M-2200 321H3256v12H-2200z" />
-        <path fill="#89a4c7" d="M-2200 319H3256v6H-2200z" />
-      </g>
-      <path fill="url(#dawn-sea)" d="M-2200 327H3256v138H-2200Z" />
-      <g fill="none" strokeLinecap="round" strokeWidth="3">
-        <g className="dawn-water">
-          <path d={ripples(0)} stroke="#fff" opacity=".42" />
-          <path d={ripples(1)} stroke="#416e9a" opacity=".21" />
-          <path d={ripples(2)} stroke="#fff" opacity=".26" />
+        <g className="dawn-mountains">
+          <path d={ridge(213, 94)} fill="var(--ridge-far)" />
+          <path d={ridge(252, 86)} fill="var(--ridge-mid)" />
+          <path d={ridge(283, 68)} fill="var(--ridge-near)" />
         </g>
-        <g className="dawn-reflection">
-          <path d={reflections} stroke="#ffdb96" strokeDasharray="34 13" />
-          <path d={reflections} stroke="#fff6d6" strokeDasharray="20 14" />
+        <g className="dawn-city">
+          <path d={buildings(0)} fill="var(--city-far)" />
+          <path d={buildings(1)} fill="var(--city-near)" />
+          <path fill="#517dac" d="M-2200 321H3256v12H-2200z" />
+          <path fill="#89a4c7" d="M-2200 319H3256v6H-2200z" />
         </g>
-        <g className="dawn-shadows" stroke="#295782" opacity=".38">
-          <path d={shade} transform="translate(207)" />
-          <path d={shade} transform="translate(673)" />
+        <path fill="url(#dawn-sea)" d="M-2200 327H3256v406H-2200Z" />
+        <g fill="none" strokeLinecap="round" strokeWidth="3">
+          <g className="dawn-water">
+            <path d={ripples(0)} stroke="#fff" opacity=".42" />
+            <path d={ripples(1)} stroke="#416e9a" opacity=".21" />
+            <path d={ripples(2)} stroke="#fff" opacity=".26" />
+          </g>
+          <g className="dawn-reflection">
+            <path d={reflections} stroke="#ffdb96" strokeDasharray="34 13" />
+            <path d={reflections} stroke="#fff6d6" strokeDasharray="20 14" />
+          </g>
+          <g className="dawn-shadows" stroke="#295782" opacity=".38">
+            <path d={shade} transform="translate(207)" />
+            <path d={shade} transform="translate(673)" />
+          </g>
+          <path
+            className="dawn-piers"
+            stroke="#365384"
+            strokeWidth="13"
+            strokeLinecap="butt"
+            d={piers}
+          />
         </g>
-        <path className="dawn-piers" stroke="#365384" strokeWidth="13" strokeLinecap="butt" d={piers} />
       </g>
       <Span />
       <g transform="translate(880) scale(-1 1)">
