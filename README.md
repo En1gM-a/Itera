@@ -12,6 +12,12 @@ Solve equations and linear systems, compare numerical methods, and explore civil
 - Run `npm run build` to check TypeScript and generate a standalone dist/index.html.
 - Run `npm start` to serve that file at http://localhost:5173. Press Ctrl+C to stop the terminal server.
 
+## Bridge at Dawn
+
+The homepage opens with a five-second sunrise on the first visit and a two-second version after that on the same browser. Use **Open solver** or Escape to enter immediately, or pause the intro with the timer button. Switching tabs pauses the timer. Reduced motion displays a still illustration. If local storage is unavailable, each new visit uses the five-second version.
+
+Bookmark [Solve](https://en1gm-a.github.io/Itera/#solve), [Learn](https://en1gm-a.github.io/Itera/#learn), [Compare](https://en1gm-a.github.io/Itera/#compare) or [CE Practice](https://en1gm-a.github.io/Itera/#ce-practice) for direct access. **Help → Replay intro** shows the full scene again and returns to the current section.
+
 ## Classroom walkthrough
 
 1. In Solve, start with x³ − 3x − 1 at x₀ = 2.3. The value is 4.267 and the slope is 12.87. Subtracting 4.267 / 12.87 gives the next estimate, roughly 1.968454.

@@ -1,0 +1,513 @@
+body:has(.dawn-intro) {
+  overflow: hidden;
+}
+.app[inert] :is(.blueprint, .skyline) * {
+  animation-play-state: paused;
+}
+.dawn-intro + .app :is(.navbar .brand, .skyline) {
+  opacity: 0;
+}
+.dawn-intro[data-leaving='true'] + .app :is(.navbar .brand, .skyline) {
+  opacity: 1;
+  animation: dawn-appear 105ms 395ms ease both;
+}
+
+.dawn-intro {
+  --sky-top: #dcecff;
+  --sky-mid: #f1f8ff;
+  --horizon: #fff5df;
+  --sea-far: #83afdf;
+  --sea-near: #d9ebfa;
+  --ridge-far: #d2e1ef;
+  --ridge-mid: #b1cde8;
+  --ridge-near: #93b7df;
+  --city-far: #7da0c9aa;
+  --city-near: #6089b9b3;
+  --hills: #385e8c;
+  --scene-height: min(48dvh, 83vw);
+  --settle: cubic-bezier(0.2, 0.7, 0.18, 1);
+  --sweep: cubic-bezier(0.42, 0, 0.15, 1);
+  --intro-time: 1s;
+  --rise: 110px;
+  --travel: -196px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr var(--scene-height);
+  justify-items: center;
+  overflow: hidden;
+  color: var(--ink);
+}
+[data-theme='dark'] .dawn-intro {
+  --sky-top: #09182e;
+  --sky-mid: #18365b;
+  --horizon: #b57f7a;
+  --sea-far: #44678d;
+  --sea-near: #132945;
+  --ridge-far: #6976a1;
+  --ridge-mid: #4b6492;
+  --ridge-near: #304d72;
+  --city-far: #244369bb;
+  --city-near: #102846b3;
+  --hills: #d6e6ff;
+}
+.dawn-intro[data-short='true'] {
+  --intro-time: 0.46s;
+  --rise: 37px;
+  --travel: -74px;
+}
+.dawn-intro::before,
+.dawn-intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+.dawn-intro::before {
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 49%, var(--horizon) 85%);
+}
+.dawn-intro::after {
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--ruling) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ruling) 1px, transparent 1px);
+  background-size: clamp(23px, 4.8vh, 48px) clamp(23px, 4.8vh, 48px);
+  mask-image: radial-gradient(ellipse at 50% 32%, transparent 7%, #0009 87%);
+}
+.dawn-copy {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(13px, 2.7dvh, 35px);
+  padding: 4dvh 16px 0;
+  max-width: 100vw;
+}
+.dawn-course {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--hills);
+  font:
+    540 clamp(12px, 1.65dvh, 16px) Jet,
+    monospace;
+  letter-spacing: 0.14em;
+  animation: dawn-appear var(--intro-time) var(--settle) both;
+}
+.dawn-course::after,
+.dawn-course::before {
+  content: '';
+  width: clamp(32px, 5vw, 64px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.58;
+}
+.dawn-copy h1 {
+  line-height: 1;
+  width: max-content;
+}
+.dawn-copy .brand {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  font-size: clamp(46px, min(19vw, 14dvh), 148px);
+  letter-spacing: -0.053em;
+  gap: 0.22em;
+  font-weight: 770;
+  animation: dawn-settle calc(0.8 * var(--intro-time)) var(--settle) both;
+}
+.dawn-copy .brand svg {
+  height: 1.18em;
+  width: 1.18em;
+  overflow: visible;
+}
+.dawn-copy .brand path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dawn-fold var(--intro-time) var(--settle) backwards;
+}
+.dawn-copy .brand path:nth-child(2) {
+  --shift: -40%;
+}
+.dawn-copy .brand path:nth-child(n + 3) {
+  --shift: 8%;
+}
+.dawn-copy p {
+  color: var(--hills);
+  text-wrap: balance;
+  font-size: clamp(16px, min(4.8vw, 3dvh), 24px);
+  line-height: 1.38;
+  letter-spacing: -0.014em;
+  font-weight: 470;
+  animation: dawn-settle var(--intro-time) calc(0.14 * var(--intro-time)) var(--settle) backwards;
+}
+.dawn-copy .primary {
+  padding-inline: clamp(22px, 5vw, 32px);
+  min-height: clamp(48px, 7.5dvh, 60px);
+  font-size: clamp(16px, min(4vw, 3.6dvh), 19px);
+  border-radius: 13px;
+  margin-top: 0.8dvh;
+  background: linear-gradient(#3167fa, #1e4bdd);
+  box-shadow:
+    inset 0 0 0 1px #1944b138,
+    0 5px 14px #184fca25;
+}
+.dawn-copy .primary:hover {
+  background: #193fce;
+}
+.dawn-pause {
+  position: absolute;
+  right: max(env(safe-area-inset-right), clamp(12px, 3vw, 40px));
+  top: calc(env(safe-area-inset-top) + clamp(12px, 3vh, 30px));
+  color: var(--hills);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.dawn-pause:hover {
+  background: var(--panel);
+  color: var(--blue);
+}
+.dawn-ring {
+  position: absolute;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transform: rotate(-90deg);
+}
+.dawn-ring circle:first-child {
+  opacity: 0.22;
+}
+.dawn-ring circle + circle {
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: dawn-trace var(--view-time) linear both;
+}
+.dawn-art {
+  position: relative;
+  z-index: -1;
+  grid-row: 2;
+  height: var(--scene-height);
+  aspect-ratio: 880/465;
+  pointer-events: none;
+}
+.dawn-landscape {
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.dawn-mountains,
+.dawn-city,
+.dawn-tower,
+.dawn-deck,
+.dawn-piers {
+  animation: dawn-settle var(--intro-time) var(--settle) backwards;
+}
+.dawn-city {
+  animation-delay: calc(0.16 * var(--intro-time));
+}
+.dawn-tower {
+  animation-delay: calc(0.23 * var(--intro-time));
+}
+.dawn-cable path {
+  stroke-dasharray: 1;
+  animation: dawn-trace var(--intro-time) calc(0.26 * var(--intro-time)) var(--settle) backwards;
+}
+.dawn-hangers {
+  animation: dawn-appear calc(0.7 * var(--intro-time)) calc(0.45 * var(--intro-time)) ease both;
+}
+.dawn-beacon {
+  animation: dawn-blink 2.35s ease-in-out infinite;
+}
+.dawn-sun {
+  animation: dawn-rise var(--view-time) cubic-bezier(0.18, 0.51, 0.31, 1) both;
+}
+.dawn-clouds {
+  color: var(--hills);
+  opacity: 0.22;
+}
+.dawn-clouds path {
+  animation: dawn-drift 18s linear infinite alternate;
+}
+.dawn-clouds path + path {
+  animation-duration: 28s;
+  animation-delay: -2s;
+}
+.dawn-flock {
+  color: var(--hills);
+  animation: dawn-fly 9s linear infinite alternate;
+}
+.dawn-bird {
+  animation: dawn-glide 2.6s ease-in-out infinite alternate;
+}
+.dawn-bird path {
+  animation: dawn-flap 1.45s ease-in-out infinite;
+}
+.dawn-bird path + path {
+  animation-name: dawn-right-wing;
+}
+.dawn-flock > g:nth-child(2) :is(.dawn-bird, path) {
+  animation-delay: -0.42s;
+}
+.dawn-flock > g:last-child :is(.dawn-bird, path) {
+  animation-delay: -0.93s;
+}
+.dawn-truck {
+  animation: dawn-travel var(--view-time) linear both;
+}
+.dawn-cars {
+  animation: dawn-travel var(--view-time) linear reverse both;
+}
+.dawn-water path,
+.dawn-reflection path,
+.dawn-shadows {
+  animation: dawn-ripple 2.6s ease-in-out alternate infinite;
+}
+.dawn-water path:nth-child(2),
+.dawn-reflection path + path {
+  animation-delay: -1.3s;
+  animation-duration: 1.7s;
+  animation-direction: alternate-reverse;
+}
+.dawn-water path:last-child {
+  animation-delay: -0.9s;
+  animation-duration: 3.1s;
+}
+.dawn-reflection {
+  animation: dawn-glow var(--view-time) ease-out both;
+}
+[data-theme='dark'] .dawn-water {
+  opacity: 0.45;
+}
+[data-theme='dark'] .dawn-sun ellipse {
+  opacity: 0.55;
+}
+@keyframes dawn-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dawn-settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes dawn-fold {
+  from {
+    transform: translateY(var(--shift, 38%)) rotate(-5deg);
+    opacity: 0;
+  }
+}
+@keyframes dawn-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dawn-rise {
+  from {
+    transform: translateY(var(--rise));
+    opacity: 0.62;
+  }
+}
+@keyframes dawn-drift {
+  to {
+    transform: translateX(188px);
+  }
+}
+@keyframes dawn-blink {
+  0%,
+  8%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  92% {
+    opacity: 0.28;
+  }
+}
+@keyframes dawn-fly {
+  from {
+    transform: translate(-68px, 23px);
+  }
+  to {
+    transform: translate(260px, -51px);
+  }
+}
+@keyframes dawn-glide {
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes dawn-flap {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  13% {
+    transform: rotate(17deg);
+  }
+  31% {
+    transform: rotate(-39deg);
+  }
+  60%,
+  86% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes dawn-right-wing {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  13% {
+    transform: rotate(-17deg);
+  }
+  31% {
+    transform: rotate(39deg);
+  }
+  60%,
+  86% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes dawn-travel {
+  from {
+    transform: translateX(var(--travel));
+  }
+  to {
+    transform: translateX(calc(-1 * var(--travel)));
+  }
+}
+@keyframes dawn-ripple {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(15px);
+  }
+}
+@keyframes dawn-glow {
+  from {
+    opacity: 0.15;
+    transform: translateY(-9px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dawn-intro[data-leaving='true'] {
+  pointer-events: none;
+}
+.dawn-intro[data-leaving='true'] :is(h1, .dawn-art) {
+  animation: dawn-land var(--handoff) var(--sweep) both;
+}
+.dawn-intro[data-leaving='true'] :is(.dawn-course, p, button),
+.dawn-intro[data-leaving='true']::after {
+  animation: dawn-clear calc(0.44 * var(--handoff)) ease both;
+}
+.dawn-intro[data-leaving='true']::before {
+  animation: dawn-clear var(--handoff) ease both;
+}
+@keyframes dawn-land {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  84% {
+    transform: var(--landing, none);
+  }
+  100% {
+    transform: var(--landing, none);
+    opacity: 0;
+  }
+}
+@keyframes dawn-clear {
+  to {
+    opacity: 0;
+  }
+}
+.dawn-intro[data-paused='true'] *,
+.dawn-intro[data-paused='true']::before,
+.dawn-intro[data-paused='true']::after {
+  animation-play-state: paused;
+}
+.dawn-intro[data-still='true'] *,
+.dawn-intro[data-still='true']::before,
+.dawn-intro[data-still='true']::after {
+  animation: none;
+  transition: none;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .dawn-intro {
+    --scene-height: min(42dvh, 83vw);
+  }
+  .dawn-copy {
+    padding-top: 6dvh;
+    gap: clamp(15px, 3.2dvh, 35px);
+  }
+  .dawn-copy p {
+    max-width: 16em;
+  }
+}
+@media (max-height: 560px) {
+  .dawn-intro {
+    --scene-height: min(43dvh, 80vw);
+  }
+  .dawn-copy {
+    gap: clamp(8px, 2.2dvh, 12px);
+    padding-top: 2dvh;
+  }
+  .dawn-copy .brand {
+    font-size: min(15vw, 12dvh);
+  }
+  .dawn-copy p {
+    font-size: clamp(14px, 3.6dvh, 17px);
+  }
+  .dawn-copy .primary {
+    margin-top: 0;
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 400px) {
+  .dawn-course {
+    display: none;
+  }
+  .dawn-copy {
+    gap: 7px;
+  }
+  .dawn-copy .brand {
+    font-size: 13dvh;
+  }
+  .dawn-pause {
+    top: 7px;
+    right: 8px;
+  }
+}
+@media (max-height: 290px) {
+  .dawn-intro {
+    --scene-height: 35dvh;
+  }
+  .dawn-copy p {
+    display: none;
+  }
+}

@@ -14,7 +14,11 @@ test('the homepage uses 5 seconds for a new visitor and 2 for a returning visito
 function setup(t, duration) {
   t.mock.timers.enable({ apis: ['Date', 'setTimeout'] })
   const events = []
-  const clock = introClock(duration, () => events.push('exit'), () => events.push('finish'))
+  const clock = introClock(
+    duration,
+    () => events.push('exit'),
+    () => events.push('finish'),
+  )
   return { events, clock, tick: (ms) => t.mock.timers.tick(ms) }
 }
 

@@ -20,6 +20,25 @@ const { Compare, Practice, Learn } = await vite.ssrLoadModule('/src/Study.tsx')
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
 const visible = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
+test('the intro names Itera, offers immediate entry and pause, and layers the dawn scene', async () => {
+  const { Intro } = await vite.ssrLoadModule('/src/Intro.tsx')
+  const html = render(Intro, { duration: 5000, still: false, onFinish() {} })
+  assert.match(visible(html), /CE351 Itera Numerical methods for civil engineering/)
+  assert.match(visible(html), /Open solver/)
+  assert.match(html, /aria-label="Pause intro"/)
+  for (const part of ['bird', 'sun', 'cloud', 'tower', 'cable', 'truck', 'reflection']) {
+    assert.ok(html.includes('dawn-' + part), part)
+  }
+})
+
+test('the returning intro can display a static scene and a usable skip button', async () => {
+  const { Intro } = await vite.ssrLoadModule('/src/Intro.tsx')
+  const html = render(Intro, { duration: 2000, still: true, onFinish() {} })
+  assert.match(html, /data-short="true"/)
+  assert.match(html, /data-still="true"/)
+  assert.match(visible(html), /Open solver/)
+})
+
 test('the skyline groups the five named model launchers with the bridge', () => {
   const html = render(Blueprint, { paused: true, open() {} })
   const launchers = html.match(/<button[^>]+>/g) ?? []

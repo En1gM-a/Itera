@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'motion/react'
 import { Blueprint, ModelLab } from './Blueprint.tsx'
+import { Intro } from './Intro.tsx'
+import { introDuration } from './intro.ts'
 import { example, roots, systems, solve, fmt, type Problem } from './solver.ts'
 import { cases, caseStudy, presets } from './content.ts'
 import { Icon, Tool, Brand, Modal, Formula, type IconName } from './ui.tsx'
@@ -31,6 +33,12 @@ const route = () =>
   )
 export default function App() {
   const [page, setPage] = useState(route)
+  const [intro, setIntro] = useState(() => introDuration(location.hash, stored('seenDawn', false)))
+  const finishIntro = useCallback(() => {
+    save('seenDawn', true)
+    setIntro(0)
+    requestAnimationFrame(() => document.querySelector('main')?.focus({ preventScroll: true }))
+  }, [])
   const [modal, setModal] = useState('')
   const [dark, setDark] = useState(() => stored('dark', false))
   const reduce = useReducedMotion()
@@ -67,6 +75,7 @@ export default function App() {
   }
   useEffect(() => {
     const change = () => {
+      setIntro(0)
       setPage(route())
       setPlaying(false)
       setModal('')
@@ -142,7 +151,10 @@ export default function App() {
   const title = ['Solver workspace', 'Learn the methods', 'Compare methods', 'CE practice'][page]
   return (
     <MotionConfig reducedMotion={paused ? 'always' : 'user'}>
-      <div className="app" data-motion={paused ? 'still' : 'active'}>
+      {intro > 0 && (
+        <Intro duration={intro} still={paused} onFinish={finishIntro} destination={pages[page]} />
+      )}
+      <div className="app" data-motion={paused ? 'still' : 'active'} inert={intro > 0}>
         <button className="skip" onClick={() => document.querySelector('main')?.focus()}>
           Skip to workspace
         </button>
@@ -222,7 +234,7 @@ export default function App() {
             <button className="browse-models" aria-haspopup="dialog" onClick={() => explore(model)}>
               <Icon name="layers" size={17} /> Models
             </button>
-            <Blueprint open={explore} paused={paused || !!modal || full} />
+            <Blueprint open={explore} paused={paused || !!modal || full || intro > 0} />
             {page === 0 && mode}
           </div>
           {page === 0 ? (
@@ -365,6 +377,17 @@ export default function App() {
                 </p>
                 <button className="link" onClick={() => explore(0)}>
                   Open engineering models <Icon name="arrow" />
+                </button>
+                <button
+                  className="link"
+                  onClick={() => {
+                    setModal('')
+                    setPlaying(false)
+                    window.scrollTo(0, 0)
+                    setIntro(introDuration('', false))
+                  }}
+                >
+                  Replay intro <Icon name="reset" size={16} />
                 </button>
                 <h3>Enter an equation</h3>
                 <p>
